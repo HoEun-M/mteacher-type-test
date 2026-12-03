@@ -331,7 +331,13 @@
   .btn-pending { background: #E9ECEC; color: var(--muted); border: 1.5px dashed #B8C0C0; cursor: default; margin: 0; }
   .apply .btn { min-height: 60px; font-size: 19px; border-radius: 16px; box-shadow: 0 6px 16px rgba(0, 0, 0, .14); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-  .row .btn { min-height: 50px; font-size: 15.5px; }
+  /* 공유·다시 하기: 다른 화면과 같은 흰 카드 모양, 유형 색 글자와 아이콘 */
+  .row .btn {
+    gap: 6px; min-height: 54px; font-size: 16px; font-weight: 700;
+    background: var(--surface); color: var(--accent); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: 2px 3px 10px rgba(0, 0, 0, .07);
+  }
+  .row .btn svg { flex: none; width: 19px; height: 19px; }
 
   /* ---------- 알림/점검 ---------- */
   .toast {
@@ -759,6 +765,15 @@ var QuizCore = (function () {
   }
 
   /* ---------- 문항 화면 ---------- */
+  var SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var RETRY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  /* 글자 앞에 아이콘(고정 SVG 문자열)을 붙인 버튼 */
+  function iconButton(cls, iconSvg, label, onclick) {
+    var b = el("button", { type: "button", class: cls, onclick: onclick });
+    b.innerHTML = iconSvg;
+    b.appendChild(document.createTextNode(label));
+    return b;
+  }
   var BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 
   function renderQuestion(i) {
@@ -923,8 +938,8 @@ var QuizCore = (function () {
       cards.length ? el("ul", { class: "cards" }, cards) : null,
       applyEl(formUrl),
       el("div", { class: "row" }, [
-        el("button", { type: "button", class: "btn btn-ghost", onclick: function () { share(type.name); } }, [T.shareButton]),
-        el("button", { type: "button", class: "btn btn-ghost", onclick: function () { newRun(); renderQuestion(0); } }, [T.retryButton])
+        iconButton("btn btn-ghost", SHARE_ICON, T.shareButton, function () { share(type.name); }),
+        iconButton("btn btn-ghost", RETRY_ICON, T.retryButton, function () { newRun(); renderQuestion(0); })
       ])
     ]);
     show(screen, h1);
