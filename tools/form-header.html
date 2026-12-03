@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  구글 폼 머리 그림(form-header.png, 1600 × 400) 원본입니다. 배포에는 필요 없습니다.
+  다시 만드는 법 (Windows, 프로젝트 폴더에서, 인터넷 연결 필요)
+    1. python serve-lan.py 로 확인용 서버를 켭니다.
+    2. PowerShell에서
+       $out = "$env:TEMP\form-header-render.png"
+       & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=8000 --force-device-scale-factor=1 --window-size=1600,400 --screenshot="$out" "http://localhost:8080/tools/form-header.html"
+       Copy-Item $out .\tools\form-header.png -Force
+    3. 구글 폼 편집 화면 → 팔레트(테마 맞춤설정) → 머리글 이미지 → 업로드
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>form-header</title>
+<style>
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; width: 1600px; height: 400px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Paperozi", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, #E8F6F6 100%);
+    color: #1A1A1A;
+  }
+  .shape { position: absolute; border-radius: 50%; }
+  .s1 { width: 300px; height: 300px; left: -110px; top: -150px; background: #E8F6F6; }
+  .s2 { width: 200px; height: 200px; right: -70px; bottom: -90px; background: #D3EFEE; }
+  .s3 { width: 90px; height: 90px; left: 760px; top: 30px; background: #E8F6F6; }
+  .text { position: absolute; left: 110px; top: 40px; }
+  .logo { height: 42px; display: block; }
+  .eyebrow { margin-top: 16px; font-size: 26px; font-weight: 700; color: #00817E; letter-spacing: -0.5px; }
+  h1 { margin: 6px 0 0; font-size: 60px; line-height: 1.15; font-weight: 800; letter-spacing: -2.5px; }
+  h1 em { font-style: normal; color: #00817E; }
+  .chips { margin-top: 18px; display: flex; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 25px; font-size: 24px; font-weight: 700; }
+  .chip.teal { background: #00817E; color: #FFFFFF; }
+  .chip.white { background: #FFFFFF; color: #1A1A1A; box-shadow: 0 3px 10px rgba(0, 0, 0, .08); }
+  .icons { position: absolute; right: 120px; top: 74px; display: grid; grid-template-columns: repeat(4, 104px); gap: 22px; }
+  .tile { width: 104px; height: 104px; border-radius: 28px; background: #FFFFFF; box-shadow: 2px 4px 14px rgba(0, 0, 0, .08); display: flex; align-items: center; justify-content: center; }
+  .tile img { width: 70px; height: 70px; object-fit: contain; }
+</style>
+</head>
+<body>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="text">
+    <img class="logo" src="../images/mteacher-logo.svg" alt="">
+    <div class="eyebrow">초등 선생님을 위한 유형 테스트</div>
+    <h1><em>엠티처 활용 유형</em> 테스트<br>참여 이벤트 응모</h1>
+    <div class="chips">
+      <span class="chip teal">💚 선착순 200명 네이버페이 5천 원</span>
+      <span class="chip white">🍪 10명 학교로 간식 상자</span>
+    </div>
+  </div>
+  <div class="icons">
+    <div class="tile"><img src="../images/moaboard.png" alt=""></div>
+    <div class="tile"><img src="../images/classmarble.png" alt=""></div>
+    <div class="tile"><img src="../images/cardtalk.png" alt=""></div>
+    <div class="tile"><img src="../images/imagination-lab.png" alt=""></div>
+    <div class="tile"><img src="../images/digital-map.png" alt=""></div>
+    <div class="tile"><img src="../images/makex.png" alt=""></div>
+    <div class="tile"><img src="../images/chococlass.png" alt=""></div>
+    <div class="tile"><img src="../images/mresearch.png" alt=""></div>
+  </div>
+</body>
+</html>
