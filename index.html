@@ -169,7 +169,7 @@
   .hero-start::before, .hero-start::after { content: ""; position: absolute; border-radius: 50%; }
   .hero-start::before { width: 150px; height: 150px; left: -62px; top: -70px; background: var(--mint); }
   .hero-start::after { width: 96px; height: 96px; right: -34px; top: 96px; background: #D3EFEE; }
-  .hero-start > * { position: relative; }
+  .hero-start > * { position: relative; z-index: 1; }
   .logo { display: block; width: auto; height: 40px; max-width: 160px; margin: 0 auto 20px; object-fit: contain; }
   .hero .hero-logo { height: 34px; margin: 0 auto 16px; }
   .brand { display: flex; justify-content: center; padding-top: 28px; }
@@ -215,7 +215,7 @@
   .q-card::before, .q-card::after { content: ""; position: absolute; border-radius: 50%; }
   .q-card::before { width: 120px; height: 120px; left: -54px; top: -60px; background: var(--mint); }
   .q-card::after { width: 76px; height: 76px; right: -28px; bottom: -22px; background: #D3EFEE; }
-  .q-card > * { position: relative; }
+  .q-card > * { position: relative; z-index: 1; }
   .qnum {
     display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px;
     border-radius: 999px; background: var(--brand); color: #FFFFFF;
@@ -259,7 +259,7 @@
   }
   .hero::before { width: 150px; height: 150px; left: -62px; top: -70px; }
   .hero::after { width: 96px; height: 96px; right: -34px; top: 84px; opacity: .14; }
-  .hero > * { position: relative; }
+  .hero > * { position: relative; z-index: 1; }
   .hero .label { color: var(--accent); font-weight: 700; font-size: 15px; }
   .hero h1 { margin-top: 6px; color: var(--accent); font-size: 34px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em; }
   .hero .desc { margin-top: 10px; color: var(--text); font-size: 16px; font-weight: 600; }
@@ -292,21 +292,32 @@
   .card .cdesc { margin-top: 3px; color: var(--muted); font-size: 14.5px; }
   .card .btn { margin-top: 14px; min-height: 48px; font-size: 15.5px; }
 
-  .apply { margin-top: 28px; padding: 20px 16px; border-radius: 24px; background: var(--accent-soft); text-align: center; }
-  .apply-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-  .apply-prizes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; padding: 0; }
-  .prize { background: var(--surface); border-radius: 16px; padding: 14px 10px 12px; }
+  /* 응모 카드: 시작·문항·결과 화면과 같은 흰 카드, 아래쪽에 유형 색, 원 장식 */
+  .apply {
+    position: relative; overflow: hidden; margin-top: 28px;
+    padding: 26px 16px 22px; border-radius: 24px; text-align: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 35%, var(--accent-soft) 100%), var(--surface);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .apply::before, .apply::after { content: ""; position: absolute; border-radius: 50%; background: var(--accent); }
+  .apply::before { width: 120px; height: 120px; left: -54px; top: -60px; opacity: .10; }
+  .apply::after { width: 76px; height: 76px; right: -26px; top: 70px; opacity: .14; }
+  .apply > * { position: relative; z-index: 1; }
+  .apply-title { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; color: var(--text); }
+  .apply-prizes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; padding: 0; }
+  .prize { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px 12px; box-shadow: 2px 3px 10px rgba(0, 0, 0, .07); }
   .prize-icon { display: block; font-size: 28px; line-height: 1; }
   .prize-label {
     display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px;
     background: var(--accent); color: #FFFFFF; font-size: 12px; font-weight: 700; line-height: 1.5;
   }
-  .prize-text { margin-top: 6px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .prize-text { margin-top: 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
   .prize-sub { margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
   .apply-condition { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--body); }
   .apply-steps {
     list-style: none; counter-reset: step; margin: 14px 0 16px; padding: 14px 14px 12px;
-    background: var(--surface); border-radius: 16px; text-align: left;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; text-align: left;
+    box-shadow: 2px 3px 10px rgba(0, 0, 0, .07);
   }
   .apply-steps li { counter-increment: step; position: relative; padding-left: 30px; font-size: 14.5px; color: var(--body); }
   .apply-steps li + li { margin-top: 8px; }
