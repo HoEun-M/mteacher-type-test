@@ -205,8 +205,23 @@
   .count b { color: var(--brand); }
   .bar { height: 6px; background: #E3EAEA; border-radius: 999px; overflow: hidden; margin-top: 6px; }
   .bar span { display: block; height: 100%; background: var(--brand-bright); border-radius: 999px; transition: width .25s ease; }
-  .qnum { margin-top: 28px; font-weight: 700; color: var(--brand); font-size: 15px; letter-spacing: .02em; }
-  .q h2 { margin-top: 6px; font-size: 22px; line-height: 1.4; font-weight: 700; letter-spacing: -0.03em; }
+  /* 질문 카드: 시작·결과 화면과 같은 흰 카드, 아래쪽 민트, 원 장식 */
+  .q-card {
+    position: relative; overflow: hidden; margin-top: 20px;
+    padding: 26px 20px 24px; border-radius: 24px; text-align: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 40%, var(--mint) 100%);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .q-card::before, .q-card::after { content: ""; position: absolute; border-radius: 50%; }
+  .q-card::before { width: 120px; height: 120px; left: -54px; top: -60px; background: var(--mint); }
+  .q-card::after { width: 76px; height: 76px; right: -28px; bottom: -22px; background: #D3EFEE; }
+  .q-card > * { position: relative; }
+  .qnum {
+    display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px;
+    border-radius: 999px; background: var(--brand); color: #FFFFFF;
+    font-weight: 700; font-size: 15px; letter-spacing: .02em;
+  }
+  .q h2 { margin-top: 12px; font-size: 23px; line-height: 1.4; font-weight: 800; letter-spacing: -0.04em; }
   .options { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
   .opt {
     display: flex; align-items: center; gap: 12px;
@@ -220,7 +235,7 @@
   .opt .num {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 28px; height: 28px; border-radius: 50%;
-    background: #F4F4F4; color: var(--muted); font-size: 14px; font-weight: 700;
+    background: var(--mint); color: var(--brand); font-size: 14px; font-weight: 700;
   }
   .opt[aria-pressed="true"] { border-color: var(--brand-bright); background: var(--mint-2); }
   .opt[aria-pressed="true"] .num { background: var(--brand); color: #fff; }
@@ -328,6 +343,7 @@
   @media (min-width: 600px) {
     .wrap { padding-top: 40px; }
     .start h1 { font-size: 34px; }
+    .q h2 { font-size: 25px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -766,8 +782,10 @@ var QuizCore = (function () {
         class: "bar", role: "progressbar", "aria-label": "진행 " + (i + 1) + " / " + TOTAL,
         "aria-valuemin": "0", "aria-valuemax": String(TOTAL), "aria-valuenow": String(i + 1)
       }, [el("span", { style: "width:" + pct + "%" })]),
-      el("p", { class: "qnum", text: "Q" + (i + 1) }),
-      h2,
+      el("div", { class: "q-card" }, [
+        el("p", { class: "qnum", text: "Q" + (i + 1) }),
+        h2
+      ]),
       options,
       el("p", { class: "kbd-hint", text: "키보드 숫자 1~" + state.orders[i].length + "로도 고를 수 있어요" })
     ]);
