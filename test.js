@@ -139,5 +139,14 @@ check("유형별 서비스(이름·소개·주소)가 같음", PAGES.map(functio
     return Core.servicesFor(REAL, t.id).map(function (s) { return [s.name, Core.isTodo(s.desc) ? "" : s.desc, s.url]; });
   }));
 
+console.log("\n[시작 화면 아이콘]");
+var svcNames = REAL.services.map(function (s) { return s.name; });
+check("startIcons 이름이 모두 services 에 있음",
+  (REAL.startIcons || []).filter(function (n) { return svcNames.indexOf(n) < 0; }), []);
+check("startIcons 아이콘 파일이 모두 있음",
+  (REAL.startIcons || []).map(function (n) { return REAL.services.filter(function (s) { return s.name === n; })[0]; })
+    .filter(function (s) { return s && !fs.existsSync(path.join(__dirname, s.icon)); })
+    .map(function (s) { return s.icon; }), []);
+
 console.log("\n" + passed + "개 통과, " + failed + "개 실패\n");
 process.exit(failed ? 1 : 0);

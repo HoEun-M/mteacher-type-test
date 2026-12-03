@@ -44,6 +44,8 @@
 | 고칠 것 | 위치 | 예 |
 |---|---|---|
 | 시작 화면 제목, 버튼 글자 | `texts` | `startButton: "테스트 시작하기"` |
+| 제목 강조 글자, 꼬리표 | `texts.titleHighlight`, `intro`, `introPrize` | `titleHighlight: "엠티처 활용 유형"` (청록색). 비우면 숨김 |
+| 시작 화면 아이콘 | `startIcons` | `["모아보드", "교실마블"]` 처럼 `services`의 이름. 4개씩 줄지어 나옴. 비우면 `[]` |
 | 유형 이름, 한 줄 설명, 색 | `types` | `{ id: "coach", name: "기본기 코치형", desc: "...", color: "#2E7D32" }` |
 | 추천 서비스 | `services` | 아래 참고 |
 | 문항과 보기 | `questions` | 아래 참고 |
