@@ -124,23 +124,23 @@ window.QUIZ_CONFIG = {
    *       아이콘과 주소는 2026-12-03 엠티처 초등 메인 화면(e.m-teacher.co.kr)에서 가져왔습니다.
    * url: 바로가기 주소. */
   services: [
-    { name: "모아보드",          type: "collector", badges: ["NEW", "AI클래스"], desc: "생각을 모으고, 나누고, 함께 완성해요!",              icon: "images/moaboard.png", url: "https://q.mirae-n.com/yTt3E" },
-    { name: "엠리서치",          type: "collector", badges: ["NEW"],            desc: "우리 반의 새로운 온라인 조사 도구!",                icon: "images/mresearch.png", url: "https://mresearch.m-teacher.co.kr/teacher" },
+    { name: "모아보드",          type: "collector", badges: [], desc: "생각을 모으고, 나누고, 함께 완성해요!",              icon: "images/moaboard.png", url: "https://q.mirae-n.com/yTt3E" },
+    { name: "엠리서치",          type: "collector", badges: [],            desc: "우리 반의 새로운 온라인 조사 도구!",                icon: "images/mresearch.png", url: "https://mresearch.m-teacher.co.kr/teacher" },
 
-    { name: "교실마블",          type: "player",    badges: ["NEW"],            desc: "교실에서 펼쳐지는 즐거운 배움의 한 판!",            icon: "images/classmarble.png", url: "https://classmarble.m-teacher.co.kr/teacher" },
-    { name: "카드톡",            type: "player",    badges: ["업데이트"],        desc: "뒤집고, 맞추고, 바꾸고! 디지털 카드 게임",          icon: "images/cardtalk.png", url: "https://q.mirae-n.com/DEw79" },
-    { name: "퀴즈온",            type: "player",    badges: ["AI클래스"],        desc: "퀴즈로, 더 재미있게!",                              icon: "images/quizon.svg", url: "https://aiclass.m-teacher.co.kr/#/teacher/elem/quiz-on" },
+    { name: "교실마블",          type: "player",    badges: [],            desc: "교실에서 펼쳐지는 즐거운 배움의 한 판!",            icon: "images/classmarble.png", url: "https://classmarble.m-teacher.co.kr/teacher" },
+    { name: "카드톡",            type: "player",    badges: [],        desc: "뒤집고, 맞추고, 바꾸고! 디지털 카드 게임",          icon: "images/cardtalk.png", url: "https://q.mirae-n.com/DEw79" },
+    { name: "퀴즈온",            type: "player",    badges: [],        desc: "퀴즈로, 더 재미있게!",                              icon: "images/quizon.svg", url: "https://aiclass.m-teacher.co.kr/#/teacher/elem/quiz-on" },
 
-    { name: "상상 실험실",        type: "explorer",  badges: ["NEW"],            desc: "우리 반 학생들이 과학자가 되는 곳, 상상 실험실!",    icon: "images/imagination-lab.png", url: "https://q.mirae-n.com/3MnPy" },
-    { name: "디지털 지도",        type: "explorer",  badges: ["업데이트"],        desc: "지도 위에 펼쳐지는 교과서",                       icon: "images/digital-map.png", url: "https://q.mirae-n.com/pN8Gk" },
-    { name: "주제별 매트릭스",     type: "explorer",  badges: ["업데이트"],        desc: "주제별로 완성하는 깊이 있는 주제 학습",             icon: "images/topic-matrix.png", url: "https://q.mirae-n.com/7n9Ge" },
+    { name: "상상 실험실",        type: "explorer",  badges: [],            desc: "우리 반 학생들이 과학자가 되는 곳, 상상 실험실!",    icon: "images/imagination-lab.png", url: "https://q.mirae-n.com/3MnPy" },
+    { name: "디지털 지도",        type: "explorer",  badges: [],        desc: "지도 위에 펼쳐지는 교과서",                       icon: "images/digital-map.png", url: "https://q.mirae-n.com/pN8Gk" },
+    { name: "주제별 매트릭스",     type: "explorer",  badges: [],        desc: "주제별로 완성하는 깊이 있는 주제 학습",             icon: "images/topic-matrix.png", url: "https://q.mirae-n.com/7n9Ge" },
 
-    { name: "MakeX",            type: "maker",     badges: ["업데이트"],        desc: "카드뉴스부터 문항까지! 원하는 대로, 교사용 저작도구", icon: "images/makex.png", url: "https://q.mirae-n.com/GjbB2" },
+    { name: "MakeX",            type: "maker",     badges: [],        desc: "카드뉴스부터 문항까지! 원하는 대로, 교사용 저작도구", icon: "images/makex.png", url: "https://q.mirae-n.com/GjbB2" },
     { name: "애플 넘버스 교과서",  type: "maker",     badges: [],                 desc: "2022개정 교과서를 iPad로 수업해 보세요",           icon: "images/numbers-textbook.png", url: "https://q.mirae-n.com/2FFla" },
 
     { name: "초코클래스",         type: "coach",     badges: [],                 desc: "초등 공부 코어, 미래엔 디지털 학습 솔루션!",        icon: "images/chococlass.png", url: "https://www.miraenchoco.com/brand/chococlass" },
     { name: "전 과목 교과서 준비물", type: "coach",     badges: [],                 desc: "미래엔 엠티처몰",                                icon: "images/supplies.png", url: "https://www.m-teachermall.co.kr/category/5907" },
-    { name: "AI 학습지",          type: "coach",     badges: ["AI클래스"],        desc: "자동채점 학습지 생성부터 간편 공유",                 icon: "images/ai-worksheet.svg", url: "https://aiclass.m-teacher.co.kr/#/teacher/elem/worksheet/%EC%A3%BC%EC%A0%9C%EB%B3%84%ED%95%99%EC%8A%B5" }
+    { name: "AI 학습지",          type: "coach",     badges: [],        desc: "자동채점 학습지 생성부터 간편 공유",                 icon: "images/ai-worksheet.svg", url: "https://aiclass.m-teacher.co.kr/#/teacher/elem/worksheet/%EC%A3%BC%EC%A0%9C%EB%B3%84%ED%95%99%EC%8A%B5" }
   ],
 
   /* ---------- 문항 ----------
