@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  카카오톡 미리보기 이미지(og-image.png) 원본입니다. 배포에는 필요 없습니다.
+  다시 만드는 법 (Windows, 프로젝트 폴더에서)
+    1. python serve-lan.py 로 사내 확인용 서버를 켭니다(파일로 직접 열면 이미지가 안 보입니다).
+    2. PowerShell에서 아래를 실행하면 임시 폴더에 그림이 생기고, 그것을 og-image.png 로 복사합니다.
+       $out = "$env:TEMP\og-image-render.png"
+       & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=3000 --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$out" "http://localhost:8080/tools/og-card.html"
+       Copy-Item $out .\og-image.png -Force
+    3. index.html 의 og:image 주소 끝 ?v= 숫자를 올립니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>og-card</title>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 38%, #E8F6F6 100%);
+    color: #1A1A1A; text-align: center;
+  }
+  .shape { position: absolute; border-radius: 50%; }
+  .s1 { width: 360px; height: 360px; left: -120px; top: -150px; background: #E8F6F6; }
+  .s2 { width: 220px; height: 220px; right: -60px; top: 60px; background: #D3EFEE; }
+  .s3 { width: 120px; height: 120px; left: 70px; bottom: 150px; background: #CDEDEC; }
+  .wrap { position: relative; padding-top: 46px; }
+  .logo { height: 50px; display: block; margin: 0 auto; }
+  .eyebrow { margin-top: 26px; font-size: 30px; font-weight: 700; color: #00817E; letter-spacing: -0.5px; }
+  h1 { margin: 10px 0 0; font-size: 78px; line-height: 1.16; font-weight: 800; letter-spacing: -2.5px; }
+  h1 em { font-style: normal; color: #00817E; }
+  .chips { margin-top: 26px; display: flex; justify-content: center; gap: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 54px; padding: 0 26px; border-radius: 27px; font-size: 26px; font-weight: 700; }
+  .chip.teal { background: #00817E; color: #FFFFFF; }
+  .chip.white { background: #FFFFFF; color: #1A1A1A; box-shadow: 0 3px 10px rgba(0, 0, 0, .08); }
+  .icons { position: absolute; left: 0; right: 0; bottom: 38px; display: flex; justify-content: center; gap: 18px; }
+  .tile { width: 82px; height: 82px; border-radius: 22px; background: #FFFFFF; box-shadow: 2px 3px 10px rgba(0, 0, 0, .07); display: flex; align-items: center; justify-content: center; }
+  .tile img { width: 56px; height: 56px; object-fit: contain; }
+</style>
+</head>
+<body>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="wrap">
+    <img class="logo" src="../images/mteacher-logo.svg" alt="">
+    <div class="eyebrow">초등 선생님을 위한 유형 테스트</div>
+    <h1>나에게 맞는<br><em>엠티처 활용 유형</em>은?</h1>
+    <div class="chips">
+      <span class="chip teal">6문항 · 1분</span>
+      <span class="chip white">🎁 응모하면 네이버페이 5천 원</span>
+    </div>
+  </div>
+  <div class="icons">
+    <div class="tile"><img src="../images/moaboard.png" alt=""></div>
+    <div class="tile"><img src="../images/classmarble.png" alt=""></div>
+    <div class="tile"><img src="../images/cardtalk.png" alt=""></div>
+    <div class="tile"><img src="../images/imagination-lab.png" alt=""></div>
+    <div class="tile"><img src="../images/digital-map.png" alt=""></div>
+    <div class="tile"><img src="../images/makex.png" alt=""></div>
+    <div class="tile"><img src="../images/chococlass.png" alt=""></div>
+    <div class="tile"><img src="../images/mresearch.png" alt=""></div>
+  </div>
+</body>
+</html>
