@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  모아보드 보드 배경(moaboard-bg.png, 1920 × 1080) 원본입니다. 배포에는 필요 없습니다.
+  다시 만드는 법 (Windows, 프로젝트 폴더에서, 인터넷 연결 필요)
+    1. python -m http.server 8090 --bind 127.0.0.1 로 확인용 서버를 켭니다.
+    2. PowerShell에서
+       $out = "$env:TEMP\moaboard-bg-render.png"
+       & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=8000 --force-device-scale-factor=1 --window-size=1920,1080 --screenshot="$out" "http://127.0.0.1:8090/tools/moaboard-bg.html"
+       Copy-Item $out .\tools\moaboard-bg.png -Force
+    3. 모아보드 보드 → 설정(톱니바퀴) → 배경 → 내 배경 → 내 배경 등록 → 이미지 업로드
+  게시글 카드가 위에 올라가므로 가운데는 비우고, 장식은 가장자리에 옅게 둡니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>moaboard-bg</title>
+<style>
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Paperozi", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #F4FBFB 0%, #E8F6F6 55%, #DDF2F1 100%);
+  }
+  .c { position: absolute; border-radius: 50%; }
+  .c1 { width: 620px; height: 620px; left: -230px; top: -260px; background: #FFFFFF; opacity: .75; }
+  .c2 { width: 520px; height: 520px; right: -180px; bottom: -220px; background: #D3EFEE; }
+  .c3 { width: 260px; height: 260px; right: 300px; top: -120px; background: #D3EFEE; opacity: .7; }
+  .c4 { width: 180px; height: 180px; left: 120px; bottom: -70px; background: #D3EFEE; opacity: .8; }
+  .c5 { width: 90px; height: 90px; left: 880px; top: 560px; background: #FFFFFF; opacity: .55; }
+  .c6 { width: 130px; height: 130px; right: 620px; bottom: 120px; background: #FFFFFF; opacity: .6; }
+  .c7 { width: 60px; height: 60px; left: 520px; top: 120px; background: #D3EFEE; opacity: .7; }
+
+  /* 말풍선 */
+  .b {
+    position: absolute; display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 30px; border-radius: 30px; background: rgba(255, 255, 255, .78);
+    border: 3px dashed rgba(2, 163, 159, .45); color: rgba(0, 129, 126, .72);
+    font-size: 34px; font-weight: 700; letter-spacing: -1px; white-space: nowrap;
+    box-shadow: 2px 4px 14px rgba(0, 0, 0, .04);
+  }
+  .b::after {
+    content: ""; position: absolute; bottom: -16px; width: 26px; height: 26px;
+    background: rgba(255, 255, 255, .78); border-right: 3px dashed rgba(2, 163, 159, .45);
+    border-bottom: 3px dashed rgba(2, 163, 159, .45); transform: rotate(45deg);
+  }
+  .b.l::after { left: 40px; }
+  .b.r::after { right: 40px; }
+  .b1 { right: 110px; top: 210px; transform: rotate(4deg); }
+  .b2 { right: 300px; top: 430px; transform: rotate(-3deg); font-size: 30px; }
+  .b3 { left: 70px; bottom: 230px; transform: rotate(-4deg); }
+  .b4 { right: 140px; bottom: 360px; transform: rotate(3deg); font-size: 30px; }
+  .b5 { left: 330px; bottom: 90px; transform: rotate(2deg); font-size: 28px; }
+
+  /* 작은 장식 */
+  .d { position: absolute; color: #02A39F; opacity: .28; font-size: 46px; line-height: 1; }
+  .heart { color: #00817E; }
+</style>
+</head>
+<body>
+  <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div><div class="c c4"></div>
+  <div class="c c5"></div><div class="c c6"></div><div class="c c7"></div>
+
+  <span class="b r b1">💌 늘 고마워요</span>
+  <span class="b l b2">🌱 오늘도 응원해요</span>
+  <span class="b l b3">☕ 힘내요, 쌤!</span>
+  <span class="b r b4">👏 수고 많으셨어요</span>
+  <span class="b l b5">✨ 함께라서 든든해요</span>
+
+  <span class="d heart" style="right: 640px; top: 250px;">♥</span>
+  <span class="d" style="right: 90px; top: 620px; font-size: 38px;">✦</span>
+  <span class="d" style="left: 420px; bottom: 330px; font-size: 34px;">✦</span>
+  <span class="d heart" style="left: 70px; bottom: 420px; font-size: 36px;">♥</span>
+  <span class="d" style="right: 480px; bottom: 60px; font-size: 40px;">✦</span>
+  <span class="d" style="left: 1040px; bottom: 140px; font-size: 30px;">●</span>
+  <span class="d heart" style="right: 60px; bottom: 140px; font-size: 40px;">♥</span>
+</body>
+</html>

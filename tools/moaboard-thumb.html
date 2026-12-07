@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  모아보드 보드 썸네일(moaboard-thumb.png, 1280 × 720) 원본입니다. 배포에는 필요 없습니다.
+  다시 만드는 법은 moaboard-bg.html 과 같고, 창 크기만 --window-size=1280,720 으로 바꿉니다.
+  모아보드 보드 → 설정(톱니바퀴) → 보드 정보 → 보드 썸네일 → 썸네일 등록
+
+  보관함 카드에서는 이 그림의 가운데 윗부분(가로 약 240~1040, 세로 약 0~400)만 보입니다.
+  (카드가 거의 정사각형이라 양옆이 잘리고, 아래쪽은 보드 이름 칸에 가려집니다.)
+  그래서 제목은 가운데 위에 두고, 단계 칩과 닉네임은 전체 그림이 보일 때를 위한 장식으로 둡니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>moaboard-thumb</title>
+<style>
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Paperozi", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4FBFB 45%, #E8F6F6 100%);
+    color: #1A1A1A;
+  }
+  .shape { position: absolute; border-radius: 50%; }
+  .s1 { width: 380px; height: 380px; left: -150px; top: -170px; background: #E8F6F6; }
+  .s2 { width: 380px; height: 380px; right: -140px; bottom: -160px; background: #D3EFEE; }
+  .s3 { width: 120px; height: 120px; right: 150px; top: 40px; background: #E8F6F6; }
+  .s4 { width: 160px; height: 160px; left: 90px; bottom: -40px; background: #D3EFEE; opacity: .7; }
+  .center { position: absolute; left: 0; right: 0; top: 140px; text-align: center; }
+  .eyebrow { font-size: 32px; font-weight: 700; color: #00817E; letter-spacing: -1px; }
+  h1 { margin: 10px 0 0; font-size: 76px; line-height: 1.14; font-weight: 800; letter-spacing: -3px; }
+  h1 em { font-style: normal; color: #00817E; }
+  .chips { position: absolute; left: 0; right: 0; top: 450px; display: flex; justify-content: center; gap: 14px; }
+  .chip { display: inline-flex; align-items: center; height: 60px; padding: 0 26px; border-radius: 30px; font-size: 28px; font-weight: 700; }
+  .chip.teal { background: #00817E; color: #FFFFFF; }
+  .chip.white { background: #FFFFFF; color: #1A1A1A; box-shadow: 0 3px 10px rgba(0, 0, 0, .08); }
+  .logo { position: absolute; left: 0; right: 0; top: 570px; text-align: center; }
+  .logo img { height: 46px; }
+  .nick { position: absolute; display: inline-flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 18px; background: #FFFFFF; border: 3px dashed #02A39F; color: #00817E; font-size: 28px; font-weight: 800; box-shadow: 2px 4px 14px rgba(0, 0, 0, .06); }
+  .n1 { left: 40px; top: 300px; transform: rotate(-5deg); }
+  .n2 { right: 40px; top: 250px; transform: rotate(5deg); }
+  .d { position: absolute; color: #02A39F; opacity: .35; font-size: 40px; line-height: 1; }
+</style>
+</head>
+<body>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
+  <span class="d" style="left: 330px; top: 70px;">♥</span>
+  <span class="d" style="right: 330px; top: 95px; font-size: 32px;">✦</span>
+  <div class="center">
+    <div class="eyebrow">엠티처 × 모아보드 이벤트</div>
+    <h1>선생님들께 전하는<br><em>따뜻한 한마디</em> 💌</h1>
+  </div>
+  <div class="chips">
+    <span class="chip teal">🏷️ 닉네임 뽑기</span>
+    <span class="chip white">✍️ 한마디 남기기</span>
+    <span class="chip white">🎁 응모</span>
+  </div>
+  <div class="logo"><img src="../images/mteacher-logo.svg" alt=""></div>
+  <span class="nick n1">칭찬요정쌤</span>
+  <span class="nick n2">든든한필통</span>
+</body>
+</html>
