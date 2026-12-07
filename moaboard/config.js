@@ -12,8 +12,8 @@ window.MOA_CONFIG = {
   /* ---------- 모아보드 ----------
    * boardUrl : 선생님들이 들어갈 모아보드 입장 주소(공유 링크)
    * joinNo   : 입장 화면에 보이는 참여번호. 안내 문구에만 씁니다. 모르면 "" */
-  boardUrl: "https://moaboard.m-teacher.co.kr/enter?token=4c4066b1-83df-4b93-bece-081a27effdb8",
-  joinNo: "14936",
+  boardUrl: "https://moaboard.m-teacher.co.kr/enter?token=4487fd16-cc21-498b-b3ce-ff05132686b9",
+  joinNo: "11671",
 
   /* ---------- 응모용 구글 폼 ----------
    * moaboard-form-setup.gs 를 실행하면 로그에 나오는 두 값을 붙여 넣습니다.
