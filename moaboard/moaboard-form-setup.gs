@@ -15,6 +15,9 @@
  * 이미 만든 폼에 지역·세부 지역·학교명만 더하려면
  *   MOA_EDIT_FORM_ID 를 채우고 addMoaRegionItems 를 실행합니다(한 번만).
  *   폼 주소와 닉네임 entry 번호는 그대로이고, 동의 문구도 새 수집 항목에 맞게 바뀝니다.
+ *
+ * 이미 만든 폼의 설명(경품·응모 방법·당첨 발표)만 아래 MOA_TEXTS 로 바꾸려면
+ *   MOA_EDIT_FORM_ID 를 채우고 applyMoaFormDescription 을 실행합니다.
  */
 
 // 이미 만든 폼의 ID (폼 편집 주소의 /d/ 와 /edit 사이). addMoaRegionItems 가 씁니다.
@@ -31,7 +34,8 @@ const MOA_TEXTS = {
     '모아보드에 한마디를 남겨 주셔서 고마워요, 선생님! 😊',
     '',
     '🎁 이벤트 선물',
-    '• (경품을 적어 주세요)',
+    '• 선착순 100명: 네이버페이 포인트 1만 원',
+    '• 추첨 50명: 우리 반 친구들과 함께 나눠 먹을 간식 세트 (구성은 바뀔 수 있어요)',
     '',
     '📝 응모 방법',
     '① 이벤트 페이지에서 닉네임 뽑기 → ② 그 닉네임으로 모아보드에 한마디 남기기 → ③ 이 폼 제출',
@@ -169,4 +173,13 @@ function addMoaRegionItems() {
   form.getItems()[consentIndex + added.length].setHelpText(T.consentHelp);
 
   Logger.log('문항 순서: ' + form.getItems().map(function (it) { return it.getTitle(); }).join(' / '));
+}
+
+// 이미 만든 폼의 설명을 MOA_TEXTS.formDescription 으로 바꿉니다. 바꾸기 전 설명은 로그에 남깁니다.
+function applyMoaFormDescription() {
+  if (!MOA_EDIT_FORM_ID) throw new Error('MOA_EDIT_FORM_ID 를 먼저 채워 주세요.');
+  const form = FormApp.openById(MOA_EDIT_FORM_ID);
+  Logger.log('바꾸기 전 설명:\n' + form.getDescription());
+  form.setDescription(MOA_TEXTS.formDescription);
+  Logger.log('바꾼 설명:\n' + form.getDescription());
 }
