@@ -127,7 +127,55 @@
   }
   .toast.show { opacity: 1; }
   .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (hover: hover) {
+    .btn-primary:hover { background: #006D6A; }
+    .btn-light:hover { background: var(--mint); }
+  }
+
+  /* ---------- 반응형 ----------
+   * ~719px  : 휴대폰. 한 줄로 쌓기(위의 기본 모양)
+   * 720px~  : 태블릿. 한 줄 그대로, 폭과 글자만 키움
+   * 1024px~ : PC. 왼쪽에 제목 카드(스크롤해도 제자리), 오른쪽에 ①②③ 단계 */
   @media (min-width: 600px) { .wrap { padding-top: 40px; } h1 { font-size: 34px; } }
+  @media (min-width: 720px) {
+    .wrap { max-width: 640px; padding: 48px 24px calc(48px + env(safe-area-inset-bottom)); }
+    .card { margin-top: 16px; padding: 28px 28px 26px; border-radius: 28px; }
+    .hero { margin-top: 0; padding: 40px 32px 34px; }
+    h1 { font-size: 38px; }
+    .eyebrow { font-size: 16px; }
+    .step h2 { font-size: 21px; }
+    .step-num { width: 32px; height: 32px; font-size: 16px; }
+    .step-text { font-size: 16px; }
+    .step-sub { font-size: 14px; }
+    .nick { font-size: 40px; }
+    .note { font-size: 14px; }
+  }
+  @media (min-width: 1024px) {
+    .wrap { max-width: 1120px; padding: 64px 32px 56px; }
+    #app {
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-rows: repeat(4, auto); column-gap: 28px; row-gap: 18px; align-items: start;
+    }
+    #app > * { grid-column: 2; }
+    #app > .card { margin-top: 0; }
+    #app > .hero {
+      grid-column: 1; grid-row: 1 / -1; position: sticky; top: 40px;
+      padding: 60px 40px 52px;
+    }
+    .hero::before { width: 220px; height: 220px; left: -90px; top: -100px; }
+    .hero::after { width: 150px; height: 150px; right: -56px; top: auto; bottom: 70px; }
+    .logo { height: 42px; margin-bottom: 24px; }
+    .eyebrow { font-size: 18px; }
+    h1 { margin-top: 10px; font-size: 48px; line-height: 1.25; }
+    .chip { min-height: 42px; margin-top: 24px; padding: 0 20px; font-size: 16.5px; }
+    .board-icon { width: 104px; height: 104px; margin-top: 32px; border-radius: 28px; }
+    .board-icon img { width: 68px; height: 68px; }
+    .card.step { padding: 30px 32px 28px; }
+    .note { margin-top: 2px; text-align: left; }
+    .brand { padding-top: 40px; }
+  }
+  /* 창 높이가 낮은 PC에서는 제목 카드가 화면을 넘지 않게 고정을 풉니다 */
+  @media (min-width: 1024px) and (max-height: 620px) { #app > .hero { position: static; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
 </head>
