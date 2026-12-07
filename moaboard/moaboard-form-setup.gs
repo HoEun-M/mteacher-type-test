@@ -2,7 +2,8 @@
  * 모아보드 한마디 이벤트 응모용 구글 폼 만들기 (Google Apps Script)
  *
  * 폼 모양 (한 쪽)
- *   🏷️ 모아보드 닉네임 (이벤트 페이지에서 미리 채워짐, 한글 5자) / 🙂 이름 / 📱 휴대폰 번호 / 🔒 개인정보 동의
+ *   🏷️ 모아보드 닉네임 (이벤트 페이지에서 미리 채워짐, 한글 5자) / 🙂 이름 / 📱 휴대폰 번호
+ *   / 📍 지역 (드롭다운) / 🏘️ 세부 지역 / 🏫 학교명 / 🔒 개인정보 동의
  *
  * 쓰는 법
  *   1. script.google.com 의 프로젝트에 새 스크립트 파일을 만들고 이 파일 내용을 통째로 붙여 넣습니다.
@@ -10,7 +11,19 @@
  *   2. 아래 MOA_TEXTS 의 문구(특히 경품·당첨 발표·개인정보 보유 기간)를 확인합니다.
  *   3. 함수 선택에서 createMoaboardForm 을 골라 실행합니다.
  *   4. 실행 로그에 나온 formBaseUrl 과 nicknameEntry 를 moaboard/config.js 에 붙여 넣습니다.
+ *
+ * 이미 만든 폼에 지역·세부 지역·학교명만 더하려면
+ *   MOA_EDIT_FORM_ID 를 채우고 addMoaRegionItems 를 실행합니다(한 번만).
+ *   폼 주소와 닉네임 entry 번호는 그대로이고, 동의 문구도 새 수집 항목에 맞게 바뀝니다.
  */
+
+// 이미 만든 폼의 ID (폼 편집 주소의 /d/ 와 /edit 사이). addMoaRegionItems 가 씁니다.
+// 공개 저장소에는 비워 둡니다(담당자 PC의 local-notes.md 참고).
+const MOA_EDIT_FORM_ID = '';
+
+// 지역 드롭다운 보기 (유형 테스트 폼과 같음. 광주·전남은 통합 지역으로 하나)
+const MOA_REGIONS = ['서울', '부산', '대구', '인천', '대전', '울산', '세종', '경기',
+                     '강원', '충북', '충남', '전북', '전남광주', '경북', '경남', '제주'];
 
 const MOA_TEXTS = {
   formTitle: '[미래엔] 모아보드 한마디 이벤트 응모 🎉',
@@ -37,11 +50,18 @@ const MOA_TEXTS = {
   phoneHelp: '경품 발송과 당첨 확인에만 사용해요.',
   phoneRuleHelp: '010-1234-5678 처럼 적어 주세요.',
 
+  regionTitle: '📍 지역',
+  regionHelp: '시·도를 골라 주세요.',
+  subregionTitle: '🏘️ 세부 지역',
+  subregionHelp: '시·군·구를 적어 주세요. 예: 은평, 화성, 전주',
+  schoolTitle: '🏫 학교명',
+  schoolHelp: '지금 근무하시는 학교예요. 예: 미래초등학교',
+
   consentTitle: '🔒 개인정보 수집·이용 동의',
   // 회사 개인정보 담당 부서와 확인한 뒤, 괄호 부분을 채워 주세요.
   consentHelp: [
-    '1. 수집 항목: 이름, 휴대폰 번호, 모아보드 닉네임',
-    '2. 수집 목적: 이벤트 참여 확인, 당첨자 확인 및 경품 발송',
+    '1. 수집 항목: 이름, 휴대폰 번호, 모아보드 닉네임, 지역(시·도, 시·군·구), 학교명',
+    '2. 수집 목적: 이벤트 참여 확인, 당첨자 확인 및 경품 발송, 지역별 참여 현황 파악',
     '3. 보유 및 이용 기간: 경품 발송 완료 후 (기간) 이내 파기',
     '4. 동의를 거부할 수 있으며, 거부하면 이벤트에 응모할 수 없습니다.'
   ].join('\n'),
@@ -81,6 +101,8 @@ function createMoaboardForm() {
       .build())
     .setRequired(true);
 
+  moaAddRegionItems_(form);
+
   form.addMultipleChoiceItem()
     .setTitle(T.consentTitle)
     .setHelpText(T.consentHelp)
@@ -116,4 +138,35 @@ function createMoaboardForm() {
     '응답 시트:   ' + sheetUrl,
     '폼 ID: ' + form.getId()
   ].join('\n'));
+}
+
+// 지역·세부 지역·학교명 문항을 폼 맨 끝에 더하고, 더한 문항들을 돌려줍니다.
+function moaAddRegionItems_(form) {
+  const T = MOA_TEXTS;
+  return [
+    form.addListItem().setTitle(T.regionTitle).setHelpText(T.regionHelp)
+      .setChoiceValues(MOA_REGIONS).setRequired(true),
+    form.addTextItem().setTitle(T.subregionTitle).setHelpText(T.subregionHelp).setRequired(true),
+    form.addTextItem().setTitle(T.schoolTitle).setHelpText(T.schoolHelp).setRequired(true)
+  ];
+}
+
+// 이미 만든 폼에 지역·세부 지역·학교명을 더합니다(개인정보 동의 문항 바로 앞). 한 번만 실행하세요.
+function addMoaRegionItems() {
+  if (!MOA_EDIT_FORM_ID) throw new Error('MOA_EDIT_FORM_ID 를 먼저 채워 주세요.');
+  const T = MOA_TEXTS;
+  const form = FormApp.openById(MOA_EDIT_FORM_ID);
+  const items = form.getItems();
+  const titles = items.map(function (it) { return it.getTitle(); });
+  if (titles.indexOf(T.regionTitle) !== -1) throw new Error('지역 문항이 이미 있어요. 다시 실행하지 않아도 됩니다.');
+  const consentIndex = titles.indexOf(T.consentTitle);
+  if (consentIndex === -1) throw new Error('개인정보 동의 문항을 찾지 못했어요: ' + T.consentTitle);
+
+  const added = moaAddRegionItems_(form);
+  added.forEach(function (it, k) { form.moveItem(it.getIndex(), consentIndex + k); });
+
+  // 동의 문구의 수집 항목도 새 문항에 맞게 바꿉니다.
+  form.getItems()[consentIndex + added.length].setHelpText(T.consentHelp);
+
+  Logger.log('문항 순서: ' + form.getItems().map(function (it) { return it.getTitle(); }).join(' / '));
 }
