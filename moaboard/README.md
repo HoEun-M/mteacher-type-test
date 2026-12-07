@@ -20,6 +20,7 @@
 | `test.js` | 낱말·닉네임·폼 주소 검사 (`node moaboard/test.js`) |
 | `moaboard-form-setup.gs` | 응모용 구글 폼을 만드는 Apps Script |
 | `../tools/form-header-moaboard.*` | 구글 폼 머리 그림과 그 원본 |
+| `og-image.png` | 카카오톡 미리보기 이미지(1200×630). 원본은 `../tools/og-moaboard.html`. 바꾸면 `index.html`의 `og:image` 주소 끝 `?v=` 숫자를 올립니다 |
 | `../tools/moaboard-bg.*` | 모아보드 보드 배경(1920×1080)과 원본. 보드 설정 → 배경 → 내 배경에 올림 |
 | `../tools/moaboard-thumb.*` | 모아보드 보드 썸네일(1280×720)과 원본. 보관함 카드에는 가운데 윗부분만 보임 |
 

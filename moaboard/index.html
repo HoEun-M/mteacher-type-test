@@ -13,12 +13,17 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F5F7F7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src https://cdn.jsdelivr.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>선생님들께 전하는 따뜻한 한마디 | 모아보드 이벤트</title>
-<meta name="description" content="닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지!">
+<title>엠티처에 전하는 따뜻한 한마디 | M카페 선생님 이벤트</title>
+<meta name="description" content="M카페 참여 선생님들만을 위한 이벤트! 닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="선생님들께 전하는 따뜻한 한마디">
-<meta property="og:description" content="닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지!">
+<meta property="og:title" content="엠티처에 전하는 따뜻한 한마디">
+<meta property="og:description" content="M카페 참여 선생님들만을 위한 이벤트! 닉네임 뽑고 → 한마디 남기고 → 응모까지.">
 <meta property="og:url" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/">
+<!-- 카카오톡 미리보기 이미지. 원본은 ../tools/og-moaboard.html. 이미지를 바꾸면 ?v= 숫자를 올려 주세요(카카오톡이 예전 그림을 기억함). -->
+<meta property="og:image" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/og-image.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="엠티처에 전하는 따뜻한 한마디. M카페 참여 선생님들만을 위한 이벤트">
 <style>
   /* 페이퍼로지(Paperlogy) 웹폰트. 화면에 쓰는 굵기만 내려받습니다. */
   @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -115,6 +120,19 @@
   .btn-light { background: #FFFFFF; color: var(--brand); border-color: var(--line); box-shadow: var(--tile-shadow); }
   .btn-pending { background: #E9ECEC; color: var(--muted); border: 1.5px dashed #B8C0C0; cursor: default; box-shadow: none; font-size: 16px; }
 
+  /* 맨 아래 모아보드 홍보 카드 */
+  .promo { padding-top: 26px; }
+  .promo-icon { margin-top: 0; }
+  .promo-badge {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; padding: 6px 16px; border-radius: 999px;
+    background: #FFE45C; color: #111111; font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+  }
+  .promo h2 { margin-top: 12px; font-size: 20px; line-height: 1.4; font-weight: 800; letter-spacing: -0.03em; }
+  .promo-text { margin-top: 8px; font-size: 15px; }
+  .free { color: var(--brand); font-weight: 800; background: linear-gradient(transparent 62%, #FFE45C 62%); }
+  .btn-outline { background: #FFFFFF; color: var(--brand); border: 2px solid var(--brand); }
+
   .note { margin-top: 18px; font-size: 13px; color: var(--muted); text-align: center; }
   .brand { display: flex; justify-content: center; padding-top: 24px; }
   .brand img { display: block; height: 20px; width: auto; opacity: .85; }
@@ -129,7 +147,7 @@
   .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   @media (hover: hover) {
     .btn-primary:hover { background: #006D6A; }
-    .btn-light:hover { background: var(--mint); }
+    .btn-light:hover, .btn-outline:hover { background: var(--mint); }
   }
 
   /* ---------- 반응형 ----------
@@ -149,6 +167,8 @@
     .step-sub { font-size: 14px; }
     .nick { font-size: 40px; }
     .note { font-size: 14px; }
+    .promo h2 { font-size: 22px; }
+    .promo-text { font-size: 16px; }
   }
   @media (min-width: 1100px) {
     .wrap { max-width: 1200px; padding: 56px 32px 56px; }
@@ -157,22 +177,27 @@
     #app > .card { margin-top: 0; }
     #app > .step { grid-column: auto; }
 
-    /* 제목 카드: 왼쪽 글, 오른쪽 아이콘 */
-    .hero {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: center;
-      padding: 48px 64px; text-align: left;
-    }
-    .hero > * { grid-column: 1; }
-    .hero > .board-icon, .hero > .prizes { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
-    .hero > .prizes { width: 420px; }
+    /* 제목 카드: 가운데 정렬, 제목은 한 줄로 */
+    .hero { padding: 52px 64px 48px; }
     .hero::before { width: 240px; height: 240px; left: -100px; top: -120px; }
     .hero::after { width: 180px; height: 180px; right: -60px; top: auto; bottom: -70px; }
-    .logo { height: 40px; margin: 0 0 18px; justify-self: start; }
-    .eyebrow { font-size: 18px; }
-    h1 { margin-top: 8px; font-size: 48px; line-height: 1.25; white-space: normal; }
-    .chip { justify-self: start; min-height: 42px; margin-top: 20px; padding: 0 20px; font-size: 16.5px; }
-    .board-icon { width: 150px; height: 150px; border-radius: 40px; margin-right: 24px; }
-    .board-icon img { width: 100px; height: 100px; }
+    .logo { height: 40px; margin-bottom: 20px; }
+    .eyebrow { font-size: 19px; }
+    h1 { margin-top: 8px; font-size: 52px; line-height: 1.25; white-space: normal; }
+    .chip { min-height: 42px; margin-top: 22px; padding: 0 20px; font-size: 16.5px; }
+    .hero .prizes { max-width: 640px; margin: 24px auto 0; }
+
+    /* 홍보 카드: 아이콘 | 글 | 버튼 */
+    .promo {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 32px; align-items: center;
+      padding: 32px 44px; text-align: left;
+    }
+    .promo > * { grid-column: 2; }
+    .promo > .promo-icon { grid-column: 1; grid-row: 1 / span 3; width: 96px; height: 96px; border-radius: 26px; margin: 0; }
+    .promo > .promo-icon img { width: 64px; height: 64px; }
+    .promo-badge { justify-self: start; margin-top: 0; }
+    .promo h2 { font-size: 24px; margin-top: 10px; }
+    .promo > .btn { grid-column: 3; grid-row: 1 / span 3; width: auto; margin: 0; padding: 12px 28px; }
 
     /* 단계 카드: 높이를 맞추고, 큰 버튼은 카드 맨 아래에 */
     .card.step { display: flex; flex-direction: column; padding: 28px 26px 26px; }
@@ -192,7 +217,7 @@
   <footer class="brand" id="brand"></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 
 <!-- 닉네임·주소를 만드는 부분 (화면과 떨어져 있어 test.js 로 검사합니다) -->
 <script id="moa-core">
@@ -406,7 +431,7 @@
         el("p", { class: "prize-text", text: p.text }),
         p.sub ? el("p", { class: "prize-sub", text: p.sub }) : null
       ]);
-    })) : el("div", { class: "board-icon", "aria-hidden": "true" }, [el("img", { src: "../images/moaboard.png", alt: "" })])
+    })) : null
   ]);
 
   nickEl = el("strong", { class: "nick", tabindex: "-1", "aria-live": "polite" });
@@ -440,6 +465,25 @@
   app.appendChild(step1);
   app.appendChild(step2);
   app.appendChild(step3);
+  /* 홍보 카드: 글 안의 "무료"는 형광펜으로 강조 */
+  function freeParts(text) {
+    return String(text).split("무료").reduce(function (out, part, i) {
+      if (i) out.push(el("strong", { class: "free", text: "무료" }));
+      if (part) out.push(part);
+      return out;
+    }, []);
+  }
+  if (T.promoTitle) {
+    var promoOk = Core.isHttpUrl(T.promoUrl);
+    app.appendChild(el("section", { class: "card promo", "aria-labelledby": "promo-title" }, [
+      el("div", { class: "board-icon promo-icon", "aria-hidden": "true" }, [el("img", { src: "../images/moaboard.png", alt: "" })]),
+      T.promoBadge ? el("p", { class: "promo-badge", text: "🎉 " + T.promoBadge }) : null,
+      el("h2", { id: "promo-title" }, freeParts(T.promoTitle)),
+      T.promoText ? el("p", { class: "promo-text" }, freeParts(T.promoText)) : null,
+      promoOk ? el("a", { class: "btn btn-outline", href: String(T.promoUrl).trim(), target: "_blank", rel: "noopener",
+        "aria-label": (T.promoButton || "모아보드 둘러보기") + " (새 창)" }, [(T.promoButton || "모아보드 둘러보기") + " ›"]) : null
+    ]));
+  }
   if (T.note) app.appendChild(el("p", { class: "note", text: T.note }));
   renderNick();
 
