@@ -18,6 +18,7 @@
 | `google-form-setup.gs` | 응모용 구글 폼을 자동으로 만드는 스크립트 (2장) | 안 올려도 됨 |
 | `serve-lan.py` | 사내망에서 내 PC로 미리 보기 (`python serve-lan.py` → http://내-PC-IP:8080/) | 안 올려도 됨 |
 | `README.md` | 이 설명서 | 안 올려도 됨 |
+| `moaboard/` | 모아보드 한마디 이벤트 페이지 (따로 쓰는 페이지, 설명은 `moaboard/README.md`) | 폴더째 올림 |
 
 ## 개인정보에 대해
 

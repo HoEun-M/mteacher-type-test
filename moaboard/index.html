@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+  모아보드 한마디 이벤트 페이지
+  흐름: ① 이 페이지에서 한글 5자 닉네임을 무작위로 뽑음 → ② 복사해서 모아보드 닉네임으로 입장, 한마디 남김
+        → ③ 닉네임이 미리 채워진 구글 폼으로 응모(이름·연락처는 폼에서만 받음)
+  이 페이지는 개인정보를 받거나 저장하지 않습니다. 닉네임은 주소의 # 뒤에만 남아(새로고침해도 유지) 서버로 가지 않습니다.
+  문구·주소·닉네임 낱말은 config.js 에서 고칩니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F7F7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src https://cdn.jsdelivr.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>선생님들께 전하는 따뜻한 한마디 | 모아보드 이벤트</title>
+<meta name="description" content="닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="선생님들께 전하는 따뜻한 한마디">
+<meta property="og:description" content="닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지!">
+<meta property="og:url" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/">
+<style>
+  /* 페이퍼로지(Paperlogy) 웹폰트. 화면에 쓰는 굵기만 내려받습니다. */
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  :root {
+    --bg: #F5F7F7; --surface: #FFFFFF; --text: #111111; --body: #333333; --muted: #666666;
+    --line: rgba(0, 0, 0, .1); --brand: #00817E; --brand-bright: #02A39F; --mint: #E8F6F6;
+    --shadow: 2px 2px 6px rgba(0, 0, 0, .05); --tile-shadow: 2px 3px 10px rgba(0, 0, 0, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--body);
+    font-family: "Paperozi", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, sans-serif;
+    font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, p { margin: 0; }
+  h1, h2 { color: var(--text); }
+  button, a.btn { font: inherit; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+  /* 흰 카드 + 아래쪽 민트 + 원 장식 (유형 테스트 페이지와 같은 모양) */
+  .card {
+    position: relative; overflow: hidden; margin-top: 14px;
+    padding: 24px 18px 22px; border-radius: 24px; text-align: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 42%, var(--mint) 100%);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .card::before, .card::after { content: ""; position: absolute; border-radius: 50%; }
+  .card::before { width: 130px; height: 130px; left: -58px; top: -64px; background: var(--mint); }
+  .card::after { width: 80px; height: 80px; right: -30px; top: 70px; background: #D3EFEE; }
+  .card > * { position: relative; z-index: 1; }
+  .hero { margin-top: 0; padding-top: 30px; }
+  .logo { display: block; height: 34px; width: auto; margin: 0 auto 16px; }
+  .eyebrow { color: var(--brand); font-size: 15px; font-weight: 700; }
+  h1 { margin-top: 8px; font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em; white-space: pre-line; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .chip {
+    display: inline-flex; align-items: center; min-height: 34px; margin-top: 16px; padding: 0 14px;
+    border-radius: 999px; background: var(--brand); color: #FFFFFF; font-size: 14.5px; font-weight: 700;
+  }
+  .board-icon {
+    display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 18px auto 0;
+    border-radius: 18px; background: #FFFFFF; box-shadow: var(--tile-shadow);
+  }
+  .board-icon img { width: 42px; height: 42px; object-fit: contain; }
+
+  .prizes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; padding: 0; }
+  .prizes:empty { display: none; }
+  .prize { background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px 12px; box-shadow: var(--tile-shadow); }
+  .prize-icon { display: block; font-size: 28px; line-height: 1; }
+  .prize-label { display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px; background: var(--brand); color: #FFFFFF; font-size: 12px; font-weight: 700; }
+  .prize-text { margin-top: 6px; font-size: 16px; font-weight: 800; color: var(--text); }
+  .prize-sub { margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+  /* 단계 카드 */
+  .step { text-align: left; }
+  .step-head { display: flex; align-items: center; gap: 10px; }
+  .step-num {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #FFFFFF; font-size: 15px; font-weight: 800;
+  }
+  .step h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+  .step-text { margin-top: 10px; font-size: 15px; color: var(--body); }
+  .step-sub { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+  .nick-box {
+    margin-top: 16px; padding: 18px 12px; border-radius: 18px; text-align: center;
+    background: #FFFFFF; border: 2px dashed var(--brand-bright); box-shadow: var(--tile-shadow);
+  }
+  .nick-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .nick {
+    display: block; margin-top: 4px; font-size: 36px; line-height: 1.25; font-weight: 800; letter-spacing: .02em;
+    color: var(--brand); -webkit-user-select: all; user-select: all;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 54px; padding: 12px 16px; margin-top: 14px;
+    border: 1px solid transparent; border-radius: 16px; cursor: pointer;
+    font-size: 17px; font-weight: 700; text-decoration: none; text-align: center;
+    transition: transform .08s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn svg { flex: none; width: 19px; height: 19px; }
+  .row .btn { margin-top: 0; font-size: 15.5px; }
+  .btn-primary { background: var(--brand); color: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, .14); }
+  .btn-light { background: #FFFFFF; color: var(--brand); border-color: var(--line); box-shadow: var(--tile-shadow); }
+  .btn-pending { background: #E9ECEC; color: var(--muted); border: 1.5px dashed #B8C0C0; cursor: default; box-shadow: none; font-size: 16px; }
+
+  .note { margin-top: 18px; font-size: 13px; color: var(--muted); text-align: center; }
+  .brand { display: flex; justify-content: center; padding-top: 24px; }
+  .brand img { display: block; height: 20px; width: auto; opacity: .85; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 14px;
+    background: rgba(17, 17, 17, .9); color: #FFFFFF; font-size: 15px; font-weight: 600; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (min-width: 600px) { .wrap { padding-top: 40px; } h1 { font-size: 34px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="app"></main>
+  <footer class="brand" id="brand"></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js?v=1"></script>
+
+<!-- 닉네임·주소를 만드는 부분 (화면과 떨어져 있어 test.js 로 검사합니다) -->
+<script id="moa-core">
+(function (root) {
+  "use strict";
+  var HANGUL5 = /^[가-힣]{5}$/;
+
+  function only(list, len) {
+    return (Array.isArray(list) ? list : []).map(function (w) { return String(w).trim(); })
+      .filter(function (w) { return w.length === len && /^[가-힣]+$/.test(w); });
+  }
+
+  /* 낱말 목록을 정리해 두 모양(꾸밈2+캐릭터2+쌤, 꾸밈3+학교2)과 조합 수를 돌려줍니다. */
+  function patterns(words) {
+    words = words || {};
+    var mod2 = only(words.mod2, 2), role2 = only(words.role2, 2);
+    var mod3 = only(words.mod3, 3), school2 = only(words.school2, 2);
+    return [
+      { count: mod2.length * role2.length, parts: [mod2, role2, ["쌤"]] },
+      { count: mod3.length * school2.length, parts: [mod3, school2] }
+    ].filter(function (p) { return p.count > 0; });
+  }
+
+  function total(words) {
+    return patterns(words).reduce(function (s, p) { return s + p.count; }, 0);
+  }
+
+  /* 0 이상 n 미만의 고른 무작위 정수 (crypto 가 있으면 사용) */
+  function randInt(n) {
+    var c = root.crypto || root.msCrypto;
+    if (c && c.getRandomValues) {
+      var max = Math.floor(4294967296 / n) * n, buf = new Uint32Array(1);
+      do { c.getRandomValues(buf); } while (buf[0] >= max);
+      return buf[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  /* 조합 번호 하나를 골라 닉네임으로 바꿉니다. avoid 와 같으면 다시 뽑습니다. */
+  function make(words, avoid, rand) {
+    rand = rand || randInt;
+    var ps = patterns(words), sum = total(words);
+    if (!sum) return "";
+    for (var tries = 0; tries < 10; tries++) {
+      var r = rand(sum), name = "";
+      for (var i = 0; i < ps.length; i++) {
+        if (r < ps[i].count) {
+          var k = r;
+          for (var j = ps[i].parts.length - 1; j >= 0; j--) {
+            var part = ps[i].parts[j];
+            name = part[k % part.length] + name;
+            k = Math.floor(k / part.length);
+          }
+          break;
+        }
+        r -= ps[i].count;
+      }
+      if (name !== avoid || sum === 1) return name;
+    }
+    return name;
+  }
+
+  function isNickname(s) { return HANGUL5.test(String(s || "")); }
+
+  function isHttpUrl(s) {
+    try { var u = new URL(String(s || "").trim()); return u.protocol === "https:" || u.protocol === "http:"; }
+    catch (e) { return false; }
+  }
+
+  /* 닉네임이 미리 채워진 구글 폼 주소. 폼 정보가 없으면 "" */
+  function formUrl(cfg, nickname) {
+    var base = String(cfg.formBaseUrl || "").trim(), entry = String(cfg.nicknameEntry || "").trim();
+    if (!isHttpUrl(base) || !/^entry\.\d+$/.test(entry) || !isNickname(nickname)) return "";
+    var u = new URL(base);
+    u.search = "";
+    u.hash = "";
+    u.searchParams.set("usp", "pp_url");
+    u.searchParams.set(entry, nickname);
+    return u.toString();
+  }
+
+  /* 주소 # 뒤에 담긴 닉네임 읽기 */
+  function fromHash(hash) {
+    var s = String(hash || "").replace(/^#/, "");
+    try { s = decodeURIComponent(s); } catch (e) { return ""; }
+    return isNickname(s) ? s : "";
+  }
+
+  root.MoaCore = { patterns: patterns, total: total, make: make, isNickname: isNickname, isHttpUrl: isHttpUrl, formUrl: formUrl, fromHash: fromHash };
+})(typeof window !== "undefined" ? window : this);
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var CFG = window.MOA_CONFIG || {};
+  var T = CFG.texts || {};
+  var Core = window.MoaCore;
+  var app = document.getElementById("app");
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === "text") node.textContent = v;
+      else if (k === "class") node.className = v;
+      else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : v);
+    });
+    (children || []).forEach(function (c) {
+      if (c == null || c === false) return;
+      node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+  function iconBtn(tag, attrs, svg, label) {
+    var b = el(tag, attrs);
+    b.innerHTML = svg;              // 아래의 고정 SVG 문자열만 넣습니다
+    b.appendChild(document.createTextNode(label));
+    return b;
+  }
+  var DICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>';
+
+  /* ---------- 알림 ---------- */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- 복사 (카카오톡 안 브라우저 대비: 안 되면 옛 방식으로) ---------- */
+  function legacyCopy(text) {
+    var ta = el("textarea", { readonly: true, "aria-hidden": "true" });
+    ta.value = text;
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copy(text) {
+    var okMsg = "닉네임 ‘" + text + "’을(를) 복사했어요";
+    var failMsg = "복사가 안 되면 닉네임을 길게 눌러 복사해 주세요";
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { toast(legacyCopy(text) ? okMsg : failMsg); });
+    } else {
+      toast(legacyCopy(text) ? okMsg : failMsg);
+    }
+  }
+
+  /* ---------- 상태: 닉네임 하나 (주소 # 뒤에만 둡니다) ---------- */
+  var nickname = Core.fromHash(location.hash) || Core.make(CFG.words);
+  function saveHash() {
+    try { history.replaceState(null, "", "#" + encodeURIComponent(nickname)); } catch (e) { /* 무시 */ }
+  }
+  saveHash();
+
+  var nickEl, formBtnBox;
+  function renderNick() {
+    nickEl.textContent = nickname;
+    var url = Core.formUrl(CFG, nickname);
+    formBtnBox.innerHTML = "";
+    formBtnBox.appendChild(url
+      ? el("a", { class: "btn btn-primary", href: url, target: "_blank", rel: "noopener", "aria-label": "응모하기 (새 창, 구글 폼)" }, ["응모하기 ›"])
+      : el("p", { class: "btn btn-pending", role: "note", text: "응모 폼 연결 전이에요" }));
+  }
+  function reroll() {
+    nickname = Core.make(CFG.words, nickname);
+    saveHash();
+    renderNick();
+    nickEl.focus();
+    toast("새 닉네임: " + nickname);
+  }
+
+  /* ---------- 화면 ---------- */
+  function titleParts(title, mark) {
+    var i = mark ? title.indexOf(mark) : -1;
+    if (i < 0) return [title];
+    return [title.slice(0, i), el("em", { text: mark }), title.slice(i + mark.length)];
+  }
+  function stepCard(n, title, body) {
+    return el("section", { class: "card step", "aria-labelledby": "step" + n }, [
+      el("div", { class: "step-head" }, [
+        el("span", { class: "step-num", "aria-hidden": "true", text: String(n) }),
+        el("h2", { id: "step" + n, text: title })
+      ])
+    ].concat(body));
+  }
+
+  var prizes = Array.isArray(T.prizes) ? T.prizes.filter(function (p) { return p && p.text; }) : [];
+  var logo = String(CFG.logo || "").trim();
+
+  var hero = el("section", { class: "card hero", "aria-labelledby": "title" }, [
+    logo ? el("img", { class: "logo", src: logo, alt: CFG.logoAlt || "" }) : null,
+    T.eyebrow ? el("p", { class: "eyebrow", text: T.eyebrow }) : null,
+    el("h1", { id: "title" }, titleParts(String(T.title || document.title), String(T.titleHighlight || ""))),
+    T.intro ? el("p", { class: "chip", text: T.intro }) : null,
+    prizes.length ? el("ul", { class: "prizes", "aria-label": "경품" }, prizes.map(function (p) {
+      return el("li", { class: "prize" }, [
+        p.icon ? el("span", { class: "prize-icon", "aria-hidden": "true", text: p.icon }) : null,
+        p.label ? el("span", { class: "prize-label", text: p.label }) : null,
+        el("p", { class: "prize-text", text: p.text }),
+        p.sub ? el("p", { class: "prize-sub", text: p.sub }) : null
+      ]);
+    })) : el("div", { class: "board-icon", "aria-hidden": "true" }, [el("img", { src: "../images/moaboard.png", alt: "" })])
+  ]);
+
+  nickEl = el("strong", { class: "nick", tabindex: "-1", "aria-live": "polite" });
+  var step1 = stepCard(1, T.step1Title || "내 닉네임 뽑기", [
+    el("div", { class: "nick-box" }, [el("span", { class: "nick-label", text: "나의 모아보드 닉네임" }), nickEl]),
+    el("div", { class: "row" }, [
+      iconBtn("button", { type: "button", class: "btn btn-light", onclick: reroll }, DICE, "다시 뽑기"),
+      iconBtn("button", { type: "button", class: "btn btn-light", onclick: function () { copy(nickname); } }, COPY, "복사하기")
+    ]),
+    T.step1Text ? el("p", { class: "step-text", text: T.step1Text }) : null
+  ]);
+
+  var boardOk = Core.isHttpUrl(CFG.boardUrl);
+  var step2 = stepCard(2, T.step2Title || "모아보드에 한마디 남기기", [
+    T.step2Text ? el("p", { class: "step-text", text: T.step2Text }) : null,
+    CFG.joinNo ? el("p", { class: "step-sub", text: "입장 화면에 참여번호(" + CFG.joinNo + ")가 미리 들어가 있어요." }) : null,
+    boardOk
+      ? iconBtn("a", { class: "btn btn-primary", href: String(CFG.boardUrl).trim(), target: "_blank", rel: "noopener",
+          "aria-label": "닉네임 복사하고 모아보드 열기 (새 창)", onclick: function () { copy(nickname); } }, OPEN, "닉네임 복사하고 모아보드 열기")
+      : el("p", { class: "btn btn-pending", role: "note", text: "모아보드 주소 연결 전이에요" }),
+    T.step2Dup ? el("p", { class: "step-sub", text: T.step2Dup }) : null
+  ]);
+
+  formBtnBox = el("div");
+  var step3 = stepCard(3, T.step3Title || "구글 폼으로 응모하기", [
+    T.step3Text ? el("p", { class: "step-text", text: T.step3Text }) : null,
+    formBtnBox
+  ]);
+
+  app.appendChild(hero);
+  app.appendChild(step1);
+  app.appendChild(step2);
+  app.appendChild(step3);
+  if (T.note) app.appendChild(el("p", { class: "note", text: T.note }));
+  renderNick();
+
+  var footerLogo = String(CFG.footerLogo || "").trim();
+  if (footerLogo) {
+    var img = el("img", { src: footerLogo, alt: CFG.footerLogoAlt || "" });
+    img.addEventListener("error", function () { document.getElementById("brand").style.display = "none"; });
+    document.getElementById("brand").appendChild(img);
+  }
+})();
+</script>
+</body>
+</html>

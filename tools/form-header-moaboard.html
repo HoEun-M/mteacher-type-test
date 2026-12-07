@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  모아보드 한마디 이벤트 구글 폼 머리 그림(form-header-moaboard.png, 1600 × 400) 원본입니다. 배포에는 필요 없습니다.
+  다시 만드는 법 (Windows, 프로젝트 폴더에서, 인터넷 연결 필요)
+    1. python serve-lan.py 로 확인용 서버를 켭니다.
+    2. PowerShell에서
+       $out = "$env:TEMP\form-header-moaboard-render.png"
+       & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=8000 --force-device-scale-factor=1 --window-size=1600,400 --screenshot="$out" "http://localhost:8080/tools/form-header-moaboard.html"
+       Copy-Item $out .\tools\form-header.png -Force
+    3. 구글 폼 편집 화면 → 팔레트(테마 맞춤설정) → 머리글 이미지 → 업로드
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>form-header</title>
+<style>
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Paperozi'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; width: 1600px; height: 400px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Paperozi", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, #E8F6F6 100%);
+    color: #1A1A1A;
+  }
+  .shape { position: absolute; border-radius: 50%; }
+  .s1 { width: 300px; height: 300px; left: -110px; top: -150px; background: #E8F6F6; }
+  .s2 { width: 200px; height: 200px; right: -70px; bottom: -90px; background: #D3EFEE; }
+  .s3 { width: 90px; height: 90px; left: 760px; top: 30px; background: #E8F6F6; }
+  .text { position: absolute; left: 110px; top: 40px; }
+  .logo { height: 42px; display: block; }
+  .eyebrow { margin-top: 16px; font-size: 26px; font-weight: 700; color: #00817E; letter-spacing: -0.5px; }
+  h1 { margin: 6px 0 0; font-size: 60px; line-height: 1.15; font-weight: 800; letter-spacing: -2.5px; }
+  h1 em { font-style: normal; color: #00817E; }
+  .chips { margin-top: 18px; display: flex; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 25px; font-size: 24px; font-weight: 700; }
+  .chip.teal { background: #00817E; color: #FFFFFF; }
+  .chip.white { background: #FFFFFF; color: #1A1A1A; box-shadow: 0 3px 10px rgba(0, 0, 0, .08); }
+  .side { position: absolute; right: 120px; top: 70px; display: flex; align-items: center; gap: 30px; }
+  .board { width: 150px; height: 150px; border-radius: 40px; background: #FFFFFF; box-shadow: 2px 4px 14px rgba(0, 0, 0, .08); display: flex; align-items: center; justify-content: center; }
+  .board img { width: 104px; height: 104px; object-fit: contain; }
+  .nicks { display: flex; flex-direction: column; gap: 14px; }
+  .nick { display: inline-flex; align-items: center; height: 58px; padding: 0 26px; border-radius: 18px; background: #FFFFFF; border: 3px dashed #02A39F; color: #00817E; font-size: 32px; font-weight: 800; box-shadow: 2px 4px 14px rgba(0, 0, 0, .06); }
+  .nick:nth-child(2) { margin-left: 40px; }
+</style>
+</head>
+<body>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="text">
+    <img class="logo" src="../images/mteacher-logo.svg" alt="">
+    <div class="eyebrow">엠티처 × 모아보드 이벤트</div>
+    <h1><em>따뜻한 한마디</em> 남기고<br>이벤트 응모하기</h1>
+    <div class="chips">
+      <span class="chip teal">🏷️ 닉네임 뽑기</span>
+      <span class="chip white">✍️ 모아보드에 한마디</span>
+      <span class="chip white">🎁 응모</span>
+    </div>
+  </div>
+  <div class="side">
+    <div class="board"><img src="../images/moaboard.png" alt=""></div>
+    <div class="nicks">
+      <span class="nick">칭찬요정쌤</span>
+      <span class="nick">전설의숙제</span>
+      <span class="nick">든든한필통</span>
+    </div>
+  </div>
+</body>
+</html>
