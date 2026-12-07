@@ -17,7 +17,7 @@
 <meta name="description" content="M카페 참여 선생님들만을 위한 이벤트! 닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="엠티처에 전하는 따뜻한 한마디">
-<meta property="og:description" content="M카페 참여 선생님들만을 위한 이벤트! 닉네임 뽑고 → 한마디 남기고 → 응모까지.">
+<meta property="og:description" content="M카페 참여 선생님들만을 위한 이벤트! 선착순 100명 네이버페이 포인트 1만 원, 추첨 50명 우리 반 간식 세트를 드려요.">
 <meta property="og:url" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/">
 <!-- 카카오톡 미리보기 이미지. 원본은 ../tools/og-moaboard.html. 이미지를 바꾸면 ?v= 숫자를 올려 주세요(카카오톡이 예전 그림을 기억함). -->
 <meta property="og:image" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/og-image.png?v=1">
@@ -79,7 +79,15 @@
   .prizes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; padding: 0; }
   .prizes:empty { display: none; }
   .prize { background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px 12px; box-shadow: var(--tile-shadow); }
-  .prize-icon { display: block; font-size: 28px; line-height: 1; }
+  .prizes-title { margin-top: 20px; font-size: 15px; font-weight: 800; color: var(--text); }
+  .prizes-title + .prizes { margin-top: 10px; }
+  .prize-visual {
+    display: flex; align-items: center; justify-content: center; height: 108px; overflow: hidden;
+    border-radius: 14px; background: var(--mint);
+  }
+  .prize-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .prize-icon { font-size: 48px; line-height: 1; }
+  .prize-note { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
   .prize-label { display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px; background: var(--brand); color: #FFFFFF; font-size: 12px; font-weight: 700; }
   .prize-text { margin-top: 6px; font-size: 16px; font-weight: 800; color: var(--text); }
   .prize-sub { margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
@@ -185,7 +193,14 @@
     .eyebrow { font-size: 19px; }
     h1 { margin-top: 8px; font-size: 52px; line-height: 1.25; white-space: normal; }
     .chip { min-height: 42px; margin-top: 22px; padding: 0 20px; font-size: 16.5px; }
-    .hero .prizes { max-width: 640px; margin: 24px auto 0; }
+    .prizes-title { margin-top: 26px; font-size: 17px; }
+    .hero .prizes { max-width: 680px; margin: 12px auto 0; gap: 16px; }
+    .prize { padding: 14px 14px 16px; }
+    .prize-visual { height: 170px; }
+    .prize-icon { font-size: 72px; }
+    .prize-label { font-size: 13px; padding: 3px 11px; }
+    .prize-text { font-size: 19px; }
+    .prize-sub { font-size: 14px; }
 
     /* 홍보 카드: 아이콘 | 글 | 버튼 */
     .promo {
@@ -217,7 +232,7 @@
   <footer class="brand" id="brand"></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 
 <!-- 닉네임·주소를 만드는 부분 (화면과 떨어져 있어 test.js 로 검사합니다) -->
 <script id="moa-core">
@@ -424,9 +439,12 @@
     T.eyebrow ? el("p", { class: "eyebrow", text: T.eyebrow }) : null,
     el("h1", { id: "title" }, titleParts(String(T.title || document.title), String(T.titleHighlight || ""))),
     T.intro ? el("p", { class: "chip", text: T.intro }) : null,
-    prizes.length ? el("ul", { class: "prizes", "aria-label": "경품" }, prizes.map(function (p) {
+    prizes.length ? el("p", { class: "prizes-title", id: "prizes-title", text: "🎁 이벤트 선물" }) : null,
+    prizes.length ? el("ul", { class: "prizes", "aria-labelledby": "prizes-title" }, prizes.map(function (p) {
       return el("li", { class: "prize" }, [
-        p.icon ? el("span", { class: "prize-icon", "aria-hidden": "true", text: p.icon }) : null,
+        p.image
+          ? el("span", { class: "prize-visual" }, [el("img", { src: String(p.image), alt: p.imageAlt || "" })])
+          : (p.icon ? el("span", { class: "prize-visual prize-icon", "aria-hidden": "true", text: p.icon }) : null),
         p.label ? el("span", { class: "prize-label", text: p.label }) : null,
         el("p", { class: "prize-text", text: p.text }),
         p.sub ? el("p", { class: "prize-sub", text: p.sub }) : null
@@ -485,6 +503,7 @@
     ]));
   }
   if (T.note) app.appendChild(el("p", { class: "note", text: T.note }));
+  if (T.prizeNote && prizes.length) app.appendChild(el("p", { class: "prize-note", text: T.prizeNote }));
   renderNick();
 
   var footerLogo = String(CFG.footerLogo || "").trim();
