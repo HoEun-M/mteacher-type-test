@@ -31,10 +31,9 @@ var W = CFG.words;
 function bad(list, len) { return list.filter(function (w) { return w.length !== len || !/^[가-힣]+$/.test(w); }); }
 check("꾸밈말(2자)이 모두 한글 2자", bad(W.mod2, 2), []);
 check("캐릭터(2자)가 모두 한글 2자", bad(W.role2, 2), []);
-check("꾸밈말(3자)이 모두 한글 3자", bad(W.mod3, 3), []);
-check("학교 낱말(2자)이 모두 한글 2자", bad(W.school2, 2), []);
 function dups(list) { return list.filter(function (w, i) { return list.indexOf(w) !== i; }); }
-check("낱말 목록 안에 겹치는 낱말 없음", [].concat(dups(W.mod2), dups(W.role2), dups(W.mod3), dups(W.school2)), []);
+check("낱말 목록 안에 겹치는 낱말 없음", [].concat(dups(W.mod2), dups(W.role2)), []);
+check("꾸밈말과 캐릭터에 같은 낱말 없음", W.mod2.filter(function (w) { return W.role2.indexOf(w) >= 0; }), []);
 
 console.log("\n[닉네임]");
 var total = Core.total(W);
@@ -46,6 +45,7 @@ for (var r = 0; r < total; r++) {
   all[n] = (all[n] || 0) + 1;
 }
 check("모든 조합이 한글 5자", notFive.slice(0, 5), []);
+check("모든 닉네임이 '쌤'으로 끝남", Object.keys(all).filter(function (n) { return n.slice(-1) !== "쌤"; }).slice(0, 5), []);
 check("조합마다 서로 다른 닉네임 (" + total + "가지)", Object.keys(all).length, total);
 var people = 450;
 console.log("       참고: " + people + "명이 뽑으면 같은 닉네임이 평균 " + (people * (people - 1) / 2 / total).toFixed(1) + "쌍 나올 수 있어요.");

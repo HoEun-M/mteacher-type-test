@@ -245,7 +245,7 @@
   <footer class="brand" id="brand"></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=11"></script>
+<script src="config.js?v=12"></script>
 
 <!-- 닉네임·주소를 만드는 부분 (화면과 떨어져 있어 test.js 로 검사합니다) -->
 <script id="moa-core">
@@ -258,14 +258,12 @@
       .filter(function (w) { return w.length === len && /^[가-힣]+$/.test(w); });
   }
 
-  /* 낱말 목록을 정리해 두 모양(꾸밈2+캐릭터2+쌤, 꾸밈3+학교2)과 조합 수를 돌려줍니다. */
+  /* 낱말 목록을 정리해 닉네임 모양(꾸밈2+캐릭터2+쌤)과 조합 수를 돌려줍니다. */
   function patterns(words) {
     words = words || {};
     var mod2 = only(words.mod2, 2), role2 = only(words.role2, 2);
-    var mod3 = only(words.mod3, 3), school2 = only(words.school2, 2);
     return [
-      { count: mod2.length * role2.length, parts: [mod2, role2, ["쌤"]] },
-      { count: mod3.length * school2.length, parts: [mod3, school2] }
+      { count: mod2.length * role2.length, parts: [mod2, role2, ["쌤"]] }
     ].filter(function (p) { return p.count > 0; });
   }
 
