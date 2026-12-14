@@ -33,6 +33,8 @@ const MOA_TEXTS = {
   formDescription: [
     '모아보드에 한마디를 남겨 주셔서 고마워요, 선생님! 😊',
     '',
+    '📅 이벤트 기간: 2026. 12. 14.(월) ~ 12. 18.(금)',
+    '',
     '🎁 이벤트 선물',
     '• 선착순 100명: 네이버페이 포인트 1만 원',
     '• 추첨 50명: 우리 반 친구들과 함께 나눠 먹을 간식 세트 (구성은 바뀔 수 있어요)',
@@ -40,7 +42,11 @@ const MOA_TEXTS = {
     '📝 응모 방법',
     '① 이벤트 페이지에서 닉네임 뽑기 → ② 그 닉네임으로 모아보드에 한마디 남기기 → ③ 이 폼 제출',
     '',
-    '📢 당첨 발표: (발표 날짜와 방법을 적어 주세요)',
+    '📢 당첨 안내: 당첨자에게 적어 주신 휴대폰 번호로 개별 연락드려요.',
+    '• 선착순은 모아보드에 한마디를 남기고 이 폼 제출까지 마친 순서예요.',
+    '• 선착순과 추첨은 중복 당첨될 수 있어요.',
+    '• 같은 이름·휴대폰 번호로 여러 번 응모하면 1회만 인정돼요.',
+    '• 간식 세트는 적어 주신 학교로 택배를 보내 드려요.',
     '※ 모아보드에 남긴 닉네임과 이 폼의 닉네임이 같아야 당첨 확인이 돼요.'
   ].join('\n'),
   confirmationMessage: '응모 완료! 🎉 따뜻한 한마디 고마워요. 당첨되면 적어 주신 번호로 연락드릴게요 📱',
@@ -59,14 +65,13 @@ const MOA_TEXTS = {
   subregionTitle: '🏘️ 세부 지역',
   subregionHelp: '시·군·구를 적어 주세요. 예: 은평, 화성, 전주',
   schoolTitle: '🏫 학교명',
-  schoolHelp: '지금 근무하시는 학교예요. 예: 미래초등학교',
+  schoolHelp: '지금 근무하시는 학교예요. 간식 세트에 당첨되면 이 학교로 택배를 보내 드려요. 예: 미래초등학교',
 
   consentTitle: '🔒 개인정보 수집·이용 동의',
-  // 회사 개인정보 담당 부서와 확인한 뒤, 괄호 부분을 채워 주세요.
   consentHelp: [
     '1. 수집 항목: 이름, 휴대폰 번호, 모아보드 닉네임, 지역(시·도, 시·군·구), 학교명',
     '2. 수집 목적: 이벤트 참여 확인, 당첨자 확인 및 경품 발송, 지역별 참여 현황 파악',
-    '3. 보유 및 이용 기간: 경품 발송 완료 후 (기간) 이내 파기',
+    '3. 보유 및 이용 기간: 경품 발송 완료 후 1년 이내 파기',
     '4. 동의를 거부할 수 있으며, 거부하면 이벤트에 응모할 수 없습니다.'
   ].join('\n'),
   consentChoice: '동의합니다'
@@ -182,4 +187,24 @@ function applyMoaFormDescription() {
   Logger.log('바꾸기 전 설명:\n' + form.getDescription());
   form.setDescription(MOA_TEXTS.formDescription);
   Logger.log('바꾼 설명:\n' + form.getDescription());
+}
+
+// 폼 설명과 함께 학교명 도움말, 개인정보 동의 문구도 MOA_TEXTS 로 바꿉니다(문항은 제목으로 찾습니다).
+function applyMoaFormTexts() {
+  applyMoaFormDescription();
+  const T = MOA_TEXTS;
+  const form = FormApp.openById(MOA_EDIT_FORM_ID);
+  const help = {};
+  help[T.schoolTitle] = T.schoolHelp;
+  help[T.consentTitle] = T.consentHelp;
+  form.getItems().forEach(function (it) {
+    const next = help[it.getTitle()];
+    if (next === undefined) return;
+    Logger.log('[' + it.getTitle() + '] 바꾸기 전:\n' + it.getHelpText());
+    it.setHelpText(next);
+    delete help[it.getTitle()];
+  });
+  const missing = Object.keys(help);
+  if (missing.length) throw new Error('문항을 찾지 못했어요: ' + missing.join(', '));
+  Logger.log('학교명 도움말·개인정보 동의 문구를 바꿨어요.');
 }
