@@ -14,10 +14,10 @@
 <meta name="theme-color" content="#F5F7F7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src https://cdn.jsdelivr.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>엠티처에 전하는 따뜻한 한마디 | M카페 선생님 이벤트</title>
-<meta name="description" content="M카페 참여 선생님들만을 위한 이벤트! 닉네임 뽑고, 모아보드에 한마디 남기고, 응모까지.">
+<meta name="description" content="이벤트가 종료되었어요. 선정되신 선생님께는 개별 연락드릴게요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="엠티처에 전하는 따뜻한 한마디">
-<meta property="og:description" content="M카페 참여 선생님들만을 위한 이벤트(12/14~12/18)! 선착순 100명 네이버페이 포인트 1만 원, 추첨 50명 우리 반 간식 세트를 드려요.">
+<meta property="og:description" content="이벤트가 종료되었어요. 참여해 주셔서 고맙습니다. 선정되신 선생님께는 개별 연락드릴게요.">
 <meta property="og:url" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/">
 <!-- 카카오톡 미리보기 이미지. 원본은 ../tools/og-moaboard.html. 이미지를 바꾸면 ?v= 숫자를 올려 주세요(카카오톡이 예전 그림을 기억함). -->
 <meta property="og:image" content="https://hoeun-m.github.io/mteacher-type-test/moaboard/og-image.png?v=1">
@@ -94,6 +94,9 @@
   .prize-sub { margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
   .period { margin-top: 12px; font-size: 14.5px; font-weight: 700; color: var(--text); }
   .period strong { color: var(--brand); font-weight: 800; }
+  .ended { margin: 20px auto 0; padding: 20px 16px; max-width: 680px; background: #FFFFFF; border: 2px solid var(--brand); border-radius: 18px; }
+  .ended-title { font-size: 17px; line-height: 1.4; font-weight: 800; color: var(--text); word-break: keep-all; }
+  .ended-text { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--text); white-space: pre-line; word-break: keep-all; }
   .rules {
     list-style: none; margin: 12px auto 0; padding: 12px 14px; max-width: 680px; text-align: left;
     background: rgba(255, 255, 255, .8); border: 1px solid var(--line); border-radius: 14px;
@@ -213,6 +216,8 @@
     .prize-text { font-size: 19px; }
     .prize-sub { font-size: 14px; }
     .period { font-size: 16px; }
+    .ended-title { font-size: 20px; }
+    .ended-text { font-size: 16px; }
     .rules { padding: 14px 20px; font-size: 14px; }
 
     /* 홍보 카드: 아이콘 | 글 | 버튼 */
@@ -245,7 +250,7 @@
   <footer class="brand" id="brand"></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 
 <!-- 닉네임·주소를 만드는 부분 (화면과 떨어져 있어 test.js 로 검사합니다) -->
 <script id="moa-core">
@@ -342,6 +347,7 @@
   var CFG = window.MOA_CONFIG || {};
   var T = CFG.texts || {};
   var Core = window.MoaCore;
+  var ENDED = CFG.ended === true;   // 이벤트 종료: 참여 단계를 숨기고 종료 안내를 보여 줍니다
   var app = document.getElementById("app");
 
   function el(tag, attrs, children) {
@@ -408,7 +414,7 @@
   function saveHash() {
     try { history.replaceState(null, "", "#" + encodeURIComponent(nickname)); } catch (e) { /* 무시 */ }
   }
-  saveHash();
+  if (!ENDED) saveHash();
 
   var nickEl, formBtnBox;
   function renderNick() {
@@ -449,8 +455,13 @@
     logo ? el("img", { class: "logo", src: logo, alt: CFG.logoAlt || "" }) : null,
     T.eyebrow ? el("p", { class: "eyebrow", text: T.eyebrow }) : null,
     el("h1", { id: "title" }, titleParts(String(T.title || document.title), String(T.titleHighlight || ""))),
-    T.intro ? el("p", { class: "chip", text: T.intro }) : null,
+    ENDED ? el("p", { class: "chip", text: T.endedChip || "이벤트가 종료되었어요" })
+      : (T.intro ? el("p", { class: "chip", text: T.intro }) : null),
     T.period ? el("p", { class: "period" }, ["📅 이벤트 기간 ", el("strong", { text: T.period })]) : null,
+    ENDED ? el("div", { class: "ended" }, [
+      T.endedTitle ? el("p", { class: "ended-title", text: T.endedTitle }) : null,
+      T.endedText ? el("p", { class: "ended-text", text: T.endedText }) : null
+    ]) : null,
     prizes.length ? el("p", { class: "prizes-title", id: "prizes-title", text: "🎁 이벤트 선물" }) : null,
     prizes.length ? el("ul", { class: "prizes", "aria-labelledby": "prizes-title" }, prizes.map(function (p) {
       return el("li", { class: "prize" }, [
@@ -462,7 +473,7 @@
         p.sub ? el("p", { class: "prize-sub", text: p.sub }) : null
       ]);
     })) : null,
-    Array.isArray(T.rules) && T.rules.length
+    !ENDED && Array.isArray(T.rules) && T.rules.length
       ? el("ul", { class: "rules", "aria-label": "응모 안내" }, T.rules.map(function (r) { return el("li", { text: r }); }))
       : null
   ]);
@@ -495,9 +506,11 @@
   ]);
 
   app.appendChild(hero);
-  app.appendChild(step1);
-  app.appendChild(step2);
-  app.appendChild(step3);
+  if (!ENDED) {
+    app.appendChild(step1);
+    app.appendChild(step2);
+    app.appendChild(step3);
+  }
   /* 홍보 카드: 글 안의 "무료"는 형광펜으로 강조 */
   function freeParts(text) {
     return String(text).split("무료").reduce(function (out, part, i) {
@@ -517,7 +530,7 @@
         "aria-label": (T.promoButton || "모아보드 둘러보기") + " (새 창)" }, [(T.promoButton || "모아보드 둘러보기") + " ›"]) : null
     ]));
   }
-  if (T.note) app.appendChild(el("p", { class: "note", text: T.note }));
+  if (T.note && !ENDED) app.appendChild(el("p", { class: "note", text: T.note }));
   if (T.prizeNote && prizes.length) app.appendChild(el("p", { class: "prize-note", text: T.prizeNote }));
   renderNick();
 

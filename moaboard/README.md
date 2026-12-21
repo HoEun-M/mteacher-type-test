@@ -50,6 +50,7 @@
   같은 이름·휴대폰 번호는 1회만 인정하고, 선착순(모아보드 작성 후 폼 제출 순)과 추첨은 중복 당첨될 수 있습니다.
 - `MOA_TEXTS`를 고친 뒤 `MOA_EDIT_FORM_ID`를 채우고 `applyMoaFormTexts`를 실행하면 폼 설명·학교명 도움말·개인정보 동의 문구가 바뀝니다(설명만은 `applyMoaFormDescription`). 폼 편집 화면에서 직접 고쳐도 됩니다.
 - 이벤트 페이지의 기간과 응모 안내는 `config.js`의 `period`, `rules`에서 고칩니다.
+- 이벤트를 끝낼 때는 `config.js`의 `ended`를 `true`로 바꾸면 참여 단계가 숨겨지고 종료 안내(`endedChip`·`endedTitle`·`endedText`)가 나옵니다. 구글 폼은 `closeMoaForm`을 실행하거나 폼의 응답 받기를 꺼서 따로 막습니다(받은 응답은 그대로 남습니다).
 - 폼 디자인(머리 그림·색·글꼴)은 폼 편집 화면의 팔레트에서 정합니다.
 
 ## 당첨 확인하는 법

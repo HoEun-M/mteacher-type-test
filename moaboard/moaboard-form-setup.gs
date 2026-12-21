@@ -208,3 +208,14 @@ function applyMoaFormTexts() {
   if (missing.length) throw new Error('문항을 찾지 못했어요: ' + missing.join(', '));
   Logger.log('학교명 도움말·개인정보 동의 문구를 바꿨어요.');
 }
+
+// 이벤트가 끝나면 실행합니다. 새 응모만 막고, 문항과 이미 받은 응답은 건드리지 않습니다.
+function closeMoaForm() {
+  if (!MOA_EDIT_FORM_ID) throw new Error('MOA_EDIT_FORM_ID 를 먼저 채워 주세요.');
+  const form = FormApp.openById(MOA_EDIT_FORM_ID);
+  Logger.log('마감 전: 응답 받기 ' + form.isAcceptingResponses() + ', 응답 ' + form.getResponses().length + '개');
+  form.setCustomClosedFormMessage(MOA_CLOSED_MESSAGE);
+  form.setAcceptingResponses(false);
+  Logger.log('마감 후: 응답 받기 ' + form.isAcceptingResponses() + ', 응답 ' + form.getResponses().length + '개');
+}
+const MOA_CLOSED_MESSAGE = '이벤트가 종료되어 응모가 마감되었어요. 참여해 주셔서 고맙습니다! 선정되신 선생님께는 적어 주신 연락처로 개별 연락드릴게요.';

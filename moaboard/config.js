@@ -21,8 +21,16 @@ window.MOA_CONFIG = {
   formBaseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdKJtJUz9vtQBdA1lVLQB2VhbTPQhJNPUXOaVlBTqsjGwQDGQ/viewform",
   nicknameEntry: "entry.1387646126",
 
+  /* ---------- 이벤트 종료 ----------
+   * true  : 닉네임 뽑기·모아보드·응모 버튼을 모두 숨기고 아래 ended... 안내를 보여 줍니다.
+   * false : 이벤트 진행 화면으로 돌아갑니다. (구글 폼의 응답 받기는 따로 켜야 합니다) */
+  ended: true,
+
   /* ---------- 화면 문구 ---------- */
   texts: {
+    endedChip: "이벤트가 종료되었어요",
+    endedTitle: "따뜻한 한마디를 전해 주셔서 고맙습니다 💚",
+    endedText: "응모는 마감되었어요.\n선정되신 선생님께는 응모할 때 적어 주신 연락처로 개별 연락드릴게요.",
     eyebrow: "M카페 참여 선생님들만을 위한 이벤트",
     title: "엠티처에 전하는\n따뜻한 한마디",            // \n 은 줄바꿈
     titleHighlight: "따뜻한 한마디",                    // 제목 안에서 청록색으로 강조할 부분
